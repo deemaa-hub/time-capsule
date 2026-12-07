@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Literata:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #161310;
+  --ink-2: #1e1a15;
+  --ink-3: #26211a;
+  --parchment: #f3ebda;
+  --parchment-dim: #c9bfa8;
+  --amber: #d9a441;
+  --amber-bright: #f0bc5a;
+  --seal: #8c3a2b;
+  --seal-bright: #b8523d;
+  --patina: #3f5d54;
+  --patina-bright: #547568;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Literata', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+
+  color-scheme: dark;
+}
+
+[data-theme='daylight'] {
+  --ink: #ece2c8;
+  --ink-2: #e2d5b3;
+  --ink-3: #d6c69a;
+  --parchment: #221a10;
+  --parchment-dim: #5c4c34;
+  --amber: #9c6b1f;
+  --amber-bright: #7a5218;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; position: relative; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+a { color: inherit; }
+button { font-family: var(--font-body); cursor: pointer; }
+::selection { background: var(--amber); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--amber-bright); outline-offset: 3px; }
+
+.toast-stack {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.toast {
+  background: var(--ink-3);
+  border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent);
+  color: var(--parchment);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.skeleton-line,
+.skeleton-circle {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    var(--ink-3) 0%,
+    color-mix(in srgb, var(--amber) 10%, var(--ink-3)) 50%,
+    var(--ink-3) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-line {
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-circle {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.capsule-card--skeleton {
+  pointer-events: none;
+}
+
+.capsule-card--skeleton .capsule-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.capsule-detail-skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 4rem 0;
+}
+
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1.5rem;
+}
+
+.confirm-modal__card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--ink-2);
+  border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent);
+  border-radius: 14px;
+  padding: 1.75rem;
+  text-align: left;
+}
+
+.confirm-modal__card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.confirm-modal__card p {
+  color: var(--parchment-dim);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+
+.confirm-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.confirm-modal__actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

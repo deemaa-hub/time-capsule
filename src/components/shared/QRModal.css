@@ -1,0 +1,39 @@
+.qr-modal {
+  text-align: center;
+}
+
+.qr-modal__code {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.qr-modal__code canvas {
+  border-radius: 8px;
+}
+
+.qr-modal .confirm-modal__actions {
+  justify-content: center;
+}
+
+.qr-modal__btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--parchment);
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+}
+
+.qr-modal__btn:hover {
+  border-color: var(--amber);
+}
+
+.qr-modal__btn--primary {
+  background: var(--amber);
+  color: var(--ink);
+  border-color: var(--amber);
+}

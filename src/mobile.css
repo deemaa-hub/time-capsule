@@ -1,0 +1,86 @@
+/* Safety net: never let anything push the page wider than the screen */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ---- Toasts ---- */
+  .toast-stack {
+    width: calc(100% - 2rem);
+  }
+  .toast {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* ---- Modals ---- */
+  .confirm-modal {
+    padding: 1rem;
+  }
+  .confirm-modal__card {
+    padding: 1.4rem;
+  }
+
+  /* ---- Create page ---- */
+  .create {
+    padding: 2rem 1.25rem 3.5rem;
+  }
+  .create h1 {
+    font-size: 2rem;
+  }
+  .toggle-row {
+    flex-wrap: wrap;
+  }
+  .time-picker {
+    flex-wrap: wrap;
+  }
+
+  /* ---- Capsule detail ---- */
+  .capsule-detail {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .capsule-detail h1 {
+    font-size: 2rem;
+  }
+  .capsule-detail__image {
+    max-width: 100%;
+    height: auto;
+  }
+  .capsule-detail__message {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .countdown {
+    width: 100%;
+    gap: 8px;
+    justify-content: center;
+  }
+  .countdown__box {
+    flex: 1;
+    min-width: 0;
+    max-width: 78px;
+  }
+  .countdown__value {
+    font-size: 1.6rem;
+  }
+  .capsule-detail__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .capsule-detail__actions > * {
+    width: 100%;
+  }
+}

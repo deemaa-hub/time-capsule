@@ -1,0 +1,48 @@
+.settings {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 4rem 2rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.settings__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-bright);
+  margin: 0 0 0.75rem;
+}
+
+.settings__intro h1 {
+  font-size: 2.6rem;
+}
+
+.settings__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  background: var(--ink-2);
+  border: 1px solid color-mix(in srgb, var(--amber) 14%, transparent);
+  border-radius: 14px;
+  padding: 2rem;
+}
+
+.settings__card h2 {
+  font-size: 1.35rem;
+}
+
+.settings__readonly {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--parchment-dim);
+  word-break: break-all;
+}
+
+.settings__actions {
+  display: flex;
+  justify-content: flex-end;
+}

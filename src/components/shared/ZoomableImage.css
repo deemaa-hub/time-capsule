@@ -1,0 +1,96 @@
+/* ---------- In-page thumbnail ---------- */
+.zoomable {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: zoom-in;
+}
+
+.zoomable__img {
+  display: block;
+  max-width: 100%;
+  max-height: 45vh;
+  max-height: 45dvh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--amber) 15%, transparent);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.zoomable:hover .zoomable__img {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+}
+
+.zoomable__hint {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--parchment-dim);
+}
+
+/* ---------- Full-size viewer ---------- */
+.zoomable-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.92);
+}
+
+.zoomable-viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.zoomable-viewer__btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  background: transparent;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+  transition: border-color 0.2s ease;
+}
+
+.zoomable-viewer__btn:hover {
+  border-color: var(--amber);
+}
+
+.zoomable-viewer__btn--primary {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+
+.zoomable-viewer__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+.zoomable-viewer__img {
+  max-width: 100%;
+  max-height: calc(100vh - 5.5rem);
+  max-height: calc(100dvh - 5.5rem);
+  object-fit: contain;
+  border-radius: 6px;
+}

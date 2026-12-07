@@ -1,0 +1,22 @@
+.date-select {
+  flex-wrap: wrap;
+}
+
+.date-select .time-picker__select {
+  width: auto;
+  min-width: 5.5rem;
+}
+
+.date-select .date-select__month {
+  min-width: 9rem;
+}
+
+/* Inline validation message under the date/time fields */
+.field__error {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--seal-bright);
+}
