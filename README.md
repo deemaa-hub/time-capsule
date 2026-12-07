@@ -53,7 +53,7 @@ The limitations section below explains what that does and doesn't guarantee.
 You need Node.js 18 or newer and a Firebase project.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/deemaa-hub/time-capsule.gitس
 cd time-capsule
 npm install
 ```
